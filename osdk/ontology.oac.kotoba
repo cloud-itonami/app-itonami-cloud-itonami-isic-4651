@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-4651
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.computersoftwarewholesale.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-4651")
+  (:iri-base "https://itonami.cloud/ns/computer-software-wholesale#")
+
+  (class :computer-software-wholesale/TechOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-software-wholesale/DomainGovernedArtifact])
+    (:primary-key :computer-software-wholesale/entityId)
+    (:required [:computer-software-wholesale/entityId :computer-software-wholesale/orderNumber :computer-software-wholesale/counterpartyId :computer-software-wholesale/requestedDate :computer-software-wholesale/totalAmount :computer-software-wholesale/isElectronicDelivery])
+    (:invariant "A TechOrder must have at least one GovernorDecision before any DispatchRecord or InvoiceSettlement can be created.")
+    (:meaning "governs"))
+
+  (class :computer-software-wholesale/ExportClassification
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-software-wholesale/DomainGovernedArtifact])
+    (:primary-key :computer-software-wholesale/entityId)
+    (:required [:computer-software-wholesale/entityId :computer-software-wholesale/eccnCode :computer-software-wholesale/jurisdictionCode :computer-software-wholesale/licenseRequired :computer-software-wholesale/classificationDate :computer-software-wholesale/deemedExportFlag])
+    (:invariant "No DispatchRecord may exist for a TechOrder unless its linked ExportClassification has licenseRequired=false or a valid license authorizatio")
+    (:meaning "validates"))
+
+  (class :computer-software-wholesale/CounterpartyDiligence
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-software-wholesale/DomainGovernedArtifact])
+    (:primary-key :computer-software-wholesale/entityId)
+    (:required [:computer-software-wholesale/entityId :computer-software-wholesale/screeningResult :computer-software-wholesale/creditScore :computer-software-wholesale/diligenceDate :computer-software-wholesale/isApproved])
+    (:invariant "A TechOrder cannot progress to dispatch or settlement unless its linked CounterpartyDiligence has isApproved=true.")
+    (:meaning "validates"))
+
+  (class :computer-software-wholesale/DispatchRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-software-wholesale/DomainGovernedArtifact])
+    (:primary-key :computer-software-wholesale/entityId)
+    (:required [:computer-software-wholesale/entityId :computer-software-wholesale/trackingNumber :computer-software-wholesale/dispatchDate :computer-software-wholesale/destinationAddress :computer-software-wholesale/isDeemedExport])
+    (:invariant "Every DispatchRecord with isDeemedExport=true must have a corresponding ExportClassification with deemedExportFlag=true.")
+    (:meaning "audits"))
+
+  (class :computer-software-wholesale/InvoiceSettlement
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-software-wholesale/DomainGovernedArtifact])
+    (:primary-key :computer-software-wholesale/entityId)
+    (:required [:computer-software-wholesale/entityId :computer-software-wholesale/invoiceNumber :computer-software-wholesale/settlementAmount :computer-software-wholesale/settlementDate :computer-software-wholesale/isFullySettled])
+    (:invariant "An InvoiceSettlement with isFullySettled=true must have settlementAmount equal to the TechOrder totalAmount.")
+    (:meaning "invariant"))
+
+  (class :computer-software-wholesale/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:computer-software-wholesale/DomainGovernedArtifact])
+    (:primary-key :computer-software-wholesale/entityId)
+    (:required [:computer-software-wholesale/entityId :computer-software-wholesale/decisionCode :computer-software-wholesale/decisionTimestamp :computer-software-wholesale/rationale :computer-software-wholesale/isEscalated])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "Automated or operator-reviewed decision from the tech-export governor governing a tech order lifecycle."))
+
+  (relation :computer-software-wholesale/orderHasClassification
+    (:from :computer-software-wholesale/TechOrder)
+    (:to :computer-software-wholesale/ExportClassification)
+    (:foreign-key :computer-software-wholesale/entityId))
+
+  (relation :computer-software-wholesale/orderHasDiligence
+    (:from :computer-software-wholesale/TechOrder)
+    (:to :computer-software-wholesale/CounterpartyDiligence)
+    (:foreign-key :computer-software-wholesale/entityId))
+
+  (relation :computer-software-wholesale/orderHasDispatch
+    (:from :computer-software-wholesale/TechOrder)
+    (:to :computer-software-wholesale/DispatchRecord)
+    (:foreign-key :computer-software-wholesale/entityId))
+
+  (relation :computer-software-wholesale/orderHasSettlement
+    (:from :computer-software-wholesale/TechOrder)
+    (:to :computer-software-wholesale/InvoiceSettlement)
+    (:foreign-key :computer-software-wholesale/entityId))
+
+  (relation :computer-software-wholesale/orderHasGovernorDecision
+    (:from :computer-software-wholesale/TechOrder)
+    (:to :computer-software-wholesale/GovernorDecision)
+    (:foreign-key :computer-software-wholesale/entityId))
+
+  (action :computer-software-wholesale/intake-tech-order
+    (:target :computer-software-wholesale/TechOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new tech order record from incoming purchase request data."))
+
+  (action :computer-software-wholesale/classify-export
+    (:target :computer-software-wholesale/ExportClassification)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run ECCN classification and license-authorization determination for a tech order item."))
+
+  (action :computer-software-wholesale/screen-counterparty
+    (:target :computer-software-wholesale/CounterpartyDiligence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Execute sanctions screening, denied-party check, and credit verification for a counterparty."))
+
+  (action :computer-software-wholesale/dispatch-shipment
+    (:target :computer-software-wholesale/DispatchRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record physical hardware dispatch or electronic technology release for an approved order."))
+
+  (action :computer-software-wholesale/settle-invoice
+    (:target :computer-software-wholesale/InvoiceSettlement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate and confirm invoice settlement for a completed tech order."))
+
+  (action :computer-software-wholesale/render-governor-decision
+    (:target :computer-software-wholesale/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Produce an automated or operator-reviewed governor decision governing order lifecycle progression."))
+
+)
