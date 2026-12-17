@@ -1,23 +1,16 @@
-export {
-  classifyExport,
-  dispatchShipment,
-  intakeTechOrder,
-  renderGovernorDecision,
-  screenCounterparty,
-  settleInvoice,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CounterpartyDiligence,
-  DispatchRecord,
-  ExportClassification,
-  GovernorDecision,
-  InvoiceSettlement,
-  TechOrder,
+  RepositoryAnchor,
+  Isic4651ConceptNode,
+  Isic4651CrosswalkEdge,
+  Isic4651Receipt,
+  Isic4651SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
