@@ -1,11 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ExportClassification } from './ExportClassification.js';
-import type { CounterpartyDiligence } from './CounterpartyDiligence.js';
-import type { DispatchRecord } from './DispatchRecord.js';
-import type { InvoiceSettlement } from './InvoiceSettlement.js';
-import type { GovernorDecision } from './GovernorDecision.js';
+import type { Isic4651SchemeEntry } from './Isic4651SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,36 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TechOrder {
+export namespace Isic4651Receipt {
   export type PropertyKeys =
-    | 'counterpartyId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isElectronicDelivery'
-    | 'orderNumber'
-    | 'requestedDate'
-    | 'totalAmount'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly classifications: ExportClassification.ObjectSet;
-    readonly diligenceRecords: CounterpartyDiligence.ObjectSet;
-    readonly dispatchRecords: DispatchRecord.ObjectSet;
-    readonly governorDecisions: GovernorDecision.ObjectSet;
-    readonly settlements: InvoiceSettlement.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic4651SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CounterpartyId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly counterpartyId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -64,12 +58,6 @@ export namespace TechOrder {
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -82,27 +70,39 @@ export namespace TechOrder {
     /**
      *   property status: active
      *
-     *   display name: 'IsElectronicDelivery'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isElectronicDelivery: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OrderNumber'
+     *   display name: 'ReceiptId'
      */
-    readonly orderNumber: $PropType['string'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RequestedDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestedDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalAmount'
+     *   display name: 'RootCid'
      */
-    readonly totalAmount: $PropType['double'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,38 +115,44 @@ export namespace TechOrder {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TechOrder, TechOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic4651Receipt, Isic4651Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TechOrder.Props = keyof TechOrder.Props,
-  > = $Osdk.Instance<TechOrder, OPTIONS, K>;
+    K extends keyof Isic4651Receipt.Props = keyof Isic4651Receipt.Props,
+  > = $Osdk.Instance<Isic4651Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TechOrder.Props = keyof TechOrder.Props,
+    K extends keyof Isic4651Receipt.Props = keyof Isic4651Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TechOrder extends $ObjectTypeDefinition {
+export interface Isic4651Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TechOrder';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic4651Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TechOrder.ObjectSet;
-    props: TechOrder.Props;
-    linksType: TechOrder.Links;
-    strictProps: TechOrder.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'TechOrder';
-    description: 'An incoming purchase order for computers, peripheral equipment, or software from a counterparty.';
-    displayName: 'Tech Order';
+    objectSet: Isic4651Receipt.ObjectSet;
+    props: Isic4651Receipt.Props;
+    linksType: Isic4651Receipt.Links;
+    strictProps: Isic4651Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic4651Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-4651.';
+    displayName: 'ISIC-4651 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -154,28 +160,24 @@ export interface TechOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      classifications: $ObjectMetadata.Link<ExportClassification, true>;
-      diligenceRecords: $ObjectMetadata.Link<CounterpartyDiligence, true>;
-      dispatchRecords: $ObjectMetadata.Link<DispatchRecord, true>;
-      governorDecisions: $ObjectMetadata.Link<GovernorDecision, true>;
-      settlements: $ObjectMetadata.Link<InvoiceSettlement, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic4651SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CounterpartyId'
+       *   display name: 'CanonicalTargetId'
        */
-      counterpartyId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,12 +193,6 @@ export interface TechOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,27 +205,39 @@ export interface TechOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsElectronicDelivery'
+       *   display name: 'OntologyVerificationState'
        */
-      isElectronicDelivery: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OrderNumber'
+       *   display name: 'ReceiptId'
        */
-      orderNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestedDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestedDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalAmount'
+       *   display name: 'RootCid'
        */
-      totalAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -242,22 +250,28 @@ export interface TechOrder extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TechOrder';
+    rid: 'ri.Isic4651Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TechOrder = {
+export const Isic4651Receipt = {
   type: 'object',
-  apiName: 'TechOrder',
+  apiName: 'Isic4651Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TechOrder',
+    rid: 'ri.Isic4651Receipt',
   },
-} satisfies TechOrder & { internalDoNotUseMetadata: { rid: string } } as TechOrder;
+} satisfies Isic4651Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic4651Receipt;
